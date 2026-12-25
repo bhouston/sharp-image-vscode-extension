@@ -24,10 +24,10 @@
 
 'use strict';
 
-const { execSync } = require('child_process');
-const { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, mkdirSync } = require('fs');
-const path = require('path');
-const { tmpdir } = require('os');
+const { execSync } = require('node:child_process');
+const { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, mkdirSync } = require('node:fs');
+const path = require('node:path');
+const { tmpdir } = require('node:os');
 
 const projectRoot = path.resolve(__dirname, '..');
 const sharpPkg = JSON.parse(readFileSync(path.resolve(projectRoot, 'node_modules/sharp/package.json'), 'utf8'));

@@ -1,5 +1,5 @@
-import * as path from 'path';
-import * as fs from 'fs';
+import * as path from 'node:path';
+import * as fs from 'node:fs';
 import sharp from 'sharp';
 import * as vscode from 'vscode';
 import { getOutputPathForConvert, getOutputPathForEdit } from './pathHelpers';
@@ -16,7 +16,7 @@ export interface ConvertOptions {
 
 export async function convertToFormat(uri: vscode.Uri, targetFormat: string, options?: ConvertOptions): Promise<void> {
   const config = getConfig();
-  const quality = Math.max(0, Math.min(100, config.get<number>('conversionQuality', 95) ?? 95));
+  const quality = Math.max(0, Math.min(100, config.get<number | null>('conversionQuality', 95) ?? 95));
   const leaveOriginal = config.get<boolean>('leaveOriginalWhenChangingFormat', false);
 
   const inputPath = uri.fsPath;
@@ -55,7 +55,7 @@ export interface EditOptions {
 export async function applyEdit(uri: vscode.Uri, operation: EditOperation, options?: EditOptions): Promise<void> {
   const config = getConfig();
   const leaveOriginal = config.get<boolean>('leaveOriginalWhenEditing', false);
-  const editingSuffix = config.get<string>('editingSuffix', '-edit') ?? '-edit';
+  const editingSuffix = config.get<string | null>('editingSuffix', '-edit') ?? '-edit';
 
   const inputPath = uri.fsPath;
   const outputPath = getOutputPathForEdit(inputPath, leaveOriginal, editingSuffix);
