@@ -1,4 +1,4 @@
-import * as path from 'path';
+import * as path from 'node:path';
 
 // Pure filename logic, kept free of the `vscode` import so it can be unit-tested outside the extension host.
 
